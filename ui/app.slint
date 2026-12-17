@@ -8,6 +8,8 @@ export component MainWindow inherits Window {
 
     property <string> selected_system: "";
     property <bool> show_controller_panel: false;
+    in-out property <string> update_status: "Nie sprawdzono jeszcze aktualizacji.";
+    callback check_updates();
 
     VerticalBox {
         padding: 24px;
@@ -87,6 +89,27 @@ export component MainWindow inherits Window {
                     Button {
                         text: "Ustawienia kontrolera";
                         clicked => { show_controller_panel = true; }
+                    }
+                }
+            }
+
+            GroupBox {
+                title: "Aktualizacje";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: update_status;
+                        color: #d7e0ee;
+                        wrap: word-wrap;
+                    }
+                    Button {
+                        text: "Sprawdź aktualizacje";
+                        clicked => { check_updates(); }
+                    }
+                    Text {
+                        text: "Żadna aktualizacja nie zostanie zainstalowana bez Twojej zgody.";
+                        color: #aebbd0;
+                        wrap: word-wrap;
                     }
                 }
             }
