@@ -11,11 +11,11 @@ export component MainWindow inherits Window {
     property <bool> show_settings: false;
     in-out property <string> selected_theme: "Ciemny";
     property <color> app_background: selected_theme == "Jasny" ? #f1f5f9 : (selected_theme == "Neonowy" ? #17112b : #111827);
-    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : primary_text);
-    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : secondary_text);
-    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : normal_text);
+    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : #f9fafb);
+    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : #d7e0ee);
+    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #aebbd0);
     property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
-    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : accent_text);
+    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
     in-out property <string> update_status: "Sprawdzanie aktualizacji…";
     in-out property <bool> update_available: false;
     callback check_updates();
