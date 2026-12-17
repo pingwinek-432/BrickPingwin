@@ -6,6 +6,8 @@ export component MainWindow inherits Window {
     height: 700px;
     background: #111827;
 
+    property <bool> show_mk6_panel: false;
+
     VerticalBox {
         padding: 24px;
         spacing: 18px;
@@ -17,67 +19,135 @@ export component MainWindow inherits Window {
             font-weight: 700;
         }
 
-        Text {
-            text: "Centrum sterowania klockami LEGO i kompatybilnymi modułami";
-            color: #aebbd0;
-            font-size: 16px;
-        }
+        if !show_mk6_panel: VerticalBox {
+            spacing: 18px;
 
-        GroupBox {
-            title: "Wybierz system";
-            VerticalBox {
-                spacing: 10px;
+            Text {
+                text: "Centrum sterowania klockami LEGO i kompatybilnymi modułami";
+                color: #aebbd0;
+                font-size: 16px;
+            }
 
-                HorizontalBox {
+            GroupBox {
+                title: "Wybierz system";
+                VerticalBox {
                     spacing: 10px;
-                    Button { text: "Control+ Classic"; }
-                    Button { text: "Control+ Lamborghini"; }
-                }
 
-                HorizontalBox {
-                    spacing: 10px;
-                    Button { text: "WeDo 2.0"; }
-                    Button { text: "Powered Up"; }
-                }
+                    HorizontalBox {
+                        spacing: 10px;
+                        Button { text: "Control+ Classic"; }
+                        Button { text: "Control+ Lamborghini"; }
+                    }
 
-                HorizontalBox {
-                    spacing: 10px;
-                    Button { text: "Mould King 4.0"; }
-                    Button { text: "Mould King 6.0"; }
+                    HorizontalBox {
+                        spacing: 10px;
+                        Button { text: "WeDo 2.0"; }
+                        Button { text: "Powered Up"; }
+                    }
+
+                    HorizontalBox {
+                        spacing: 10px;
+                        Button { text: "Mould King 4.0"; }
+                        Button {
+                            text: "Mould King 6.0";
+                            clicked => { show_mk6_panel = true; }
+                        }
+                    }
                 }
             }
-        }
 
-        GroupBox {
-            title: "Kontrolery";
-            VerticalBox {
-                spacing: 8px;
+            GroupBox {
+                title: "Kontrolery";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: "Podłączony pad: jeszcze nie wykryto";
+                        color: #d7e0ee;
+                    }
+                    Text {
+                        text: "Profile i mapowanie przycisków dodamy w kolejnych etapach.";
+                        color: #aebbd0;
+                    }
+                    Button {
+                        text: "Ustawienia kontrolera";
+                    }
+                }
+            }
+
+            GroupBox {
+                title: "Status";
                 Text {
-                    text: "Podłączony pad: jeszcze nie wykryto";
+                    text: "Interfejs startowy gotowy. Obsługa urządzeń nie jest jeszcze zaimplementowana.";
                     color: #d7e0ee;
                 }
-                Text {
-                    text: "Profile i mapowanie przycisków dodamy w kolejnych etapach.";
-                    color: #aebbd0;
-                }
-                Button {
-                    text: "Ustawienia kontrolera";
-                }
             }
-        }
 
-        GroupBox {
-            title: "Status";
             Text {
-                text: "Interfejs startowy gotowy. Obsługa urządzeń nie jest jeszcze zaimplementowana.";
-                color: #d7e0ee;
+                text: "BrickPingwin 0.1.0 • Rust + Slint";
+                color: #8290a5;
+                horizontal-alignment: right;
             }
         }
 
-        Text {
-            text: "BrickPingwin 0.1.0 • Rust + Slint";
-            color: #8290a5;
-            horizontal-alignment: right;
+        if show_mk6_panel: VerticalBox {
+            spacing: 16px;
+
+            HorizontalBox {
+                spacing: 12px;
+                Button {
+                    text: "← Wróć";
+                    clicked => { show_mk6_panel = false; }
+                }
+                Text {
+                    text: "Mould King 6.0";
+                    color: #f9fafb;
+                    font-size: 24px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+
+            GroupBox {
+                title: "Połączenie";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: "Status: niepołączono";
+                        color: #fbbf24;
+                    }
+                    Text {
+                        text: "Najpierw musimy ustalić sposób komunikacji z odbiornikiem 6.0. Sam pilot 2,4 GHz nie potwierdza Bluetooth.";
+                        color: #d7e0ee;
+                    }
+                }
+            }
+
+            GroupBox {
+                title: "Sterowanie";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: "Kanał 1 — silnik A";
+                        color: #d7e0ee;
+                    }
+                    Text {
+                        text: "Kanał 2 — silnik B";
+                        color: #d7e0ee;
+                    }
+                    Text {
+                        text: "Sterowanie zostanie włączone po dodaniu obsługi komunikacji z odbiornikiem.";
+                        color: #aebbd0;
+                    }
+                }
+            }
+
+            GroupBox {
+                title: "Informacja";
+                Text {
+                    text: "To na razie panel interfejsu — przyciski i kanały nie sterują jeszcze fizycznym modelem.";
+                    color: #fbbf24;
+                }
+            }
         }
     }
 }
