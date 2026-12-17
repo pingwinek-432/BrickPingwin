@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="BrickPingwin Web — centrum sterowania kompatybilnymi modułami LEGO i Mould King.">
+  <title>BrickPingwin Web</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="BrickPingwin — strona główna">
+        <span class="brand-mark">🐧</span><span>Brick<span class="brand-accent">Pingwin</span><small>WEB CONTROL</small></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <button class="nav-button active" data-view="home"><span>▦</span> Panel główny</button>
+      <button class="nav-button" data-view="controllers"><span>🎮</span> Kontrolery</button>
+      <div class="sidebar-bottom">
+        <div class="connection-mini"><span class="status-dot"></span><span id="side-status">Brak aktywnego połączenia</span></div>
+        <div class="version">BrickPingwin Web • 0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">CENTRUM STEROWANIA</div><h1 id="page-title">Witaj w BrickPingwin!</h1></div>
+        <div class="top-chip"><span class="status-dot"></span> Gotowy</div>
+      </header>
+
+      <section id="home-view" class="view">
+        <div class="hero">
+          <div><div class="eyebrow">TWOJE MODELE, JEDNO MIEJSCE</div><h2>Wybierz swój<br><span>system sterowania.</span></h2><p>Wybierz moduł, aby otworzyć jego panel.</p></div>
+          <div class="hero-penguin" aria-hidden="true">🐧</div>
+        </div>
+
+        <div class="section-heading"><div><h2>Systemy</h2><p>Wybierz moduł, z którego korzystasz.</p></div></div>
+        <div class="device-grid">
+          <button class="device-card" data-device="Control+ Classic"><span class="device-icon">🧱</span><strong>Control+ Classic</strong><small>LEGO Control+</small><span class="card-arrow">↗</span></button>
+          <button class="device-card" data-device="Control+ Lamborghini"><span class="device-icon">🏎️</span><strong>Control+ Lamborghini</strong><small>LEGO Technic</small><span class="card-arrow">↗</span></button>
+          <button class="device-card" data-device="WeDo 2.0"><span class="device-icon">🤖</span><strong>WeDo 2.0</strong><small>LEGO Education</small><span class="card-arrow">↗</span></button>
+          <button class="device-card" data-device="Powered Up"><span class="device-icon">⚡</span><strong>Powered Up</strong><small>LEGO Powered Up</small><span class="card-arrow">↗</span></button>
+          <button class="device-card" data-device="Mould King 4.0"><span class="device-icon">⚙️</span><strong>Mould King 4.0</strong><small>Moduł 4.0</small><span class="card-arrow">↗</span></button>
+          <button class="device-card featured" data-device="Mould King 6.0"><span class="device-icon">🔴</span><strong>Mould King 6.0</strong><small>Power Module Kit</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="info-banner"><span>ⓘ</span><div><strong>Ważne</strong><p>To wczesna wersja interfejsu. Połączenie z modułami i sterowanie silnikami nie są jeszcze dostępne.</p></div></div>
+      </section>
+
+      <section id="device-view" class="view hidden">
+        <button class="back-button" id="back-home">← Wróć do systemów</button>
+        <div class="panel-title"><div class="device-icon large" id="selected-icon">⚙️</div><div><div class="eyebrow">PANEL URZĄDZENIA</div><h2 id="selected-name">Mould King 6.0</h2></div></div>
+        <div class="panel-grid">
+          <article class="panel-card">
+            <div class="card-heading"><h3>Połączenie</h3><span class="pill warning" id="device-connection">Niepołączono</span></div>
+            <p id="connection-description">Najpierw musimy ustalić sposób komunikacji z odbiornikiem.</p>
+            <button class="secondary-button" id="connection-info">Informacje o połączeniu</button>
+          </article>
+          <article class="panel-card">
+            <div class="card-heading"><h3>Sterowanie</h3><span class="pill muted">W przygotowaniu</span></div>
+            <div class="channel-row"><span>Kanał 1</span><strong>Silnik A</strong></div>
+            <div class="channel-row"><span>Kanał 2</span><strong>Silnik B</strong></div>
+            <p class="muted-text">Sterowanie zostanie dodane po rozpoznaniu protokołu urządzenia.</p>
+          </article>
+        </div>
+        <div class="info-banner"><span>ⓘ</span><div><strong>To jeszcze nie steruje modelem</strong><p>Panel jest na razie interfejsem. Nie wysyła poleceń do fizycznego odbiornika.</p></div></div>
+      </section>
+
+      <section id="controllers-view" class="view hidden">
+        <div class="section-heading"><div><h2>Kontrolery</h2><p>Podłącz kontroler USB lub Bluetooth do komputera i sprawdź, czy przeglądarka go wykryje.</p></div></div>
+        <article class="panel-card gamepad-card">
+          <div class="card-heading"><h3>Wykrywanie kontrolera</h3><span class="pill muted" id="gamepad-status">Nie wykryto</span></div>
+          <p id="gamepad-name">Naciśnij dowolny przycisk na podłączonym kontrolerze.</p>
+          <div class="gamepad-readout"><div><span>Przyciski</span><strong id="button-count">—</strong></div><div><span>Osie</span><strong id="axis-count">—</strong></div></div>
+          <p class="muted-text">Przeglądarka może wykrywać kontrolery przez Gamepad API. Mapowanie przycisków dodamy później.</p>
+        </article>
+      </section>
+
+      <footer>🐧 BrickPingwin Web <span>Osobna wersja przeglądarkowa projektu BrickPingwin</span></footer>
+    </main>
+  </div>
+</body>
+</html>
