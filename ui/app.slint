@@ -11,11 +11,11 @@ export component MainWindow inherits Window {
     property <bool> show_settings: false;
     in-out property <string> selected_theme: "Ciemny";
     property <color> app_background: selected_theme == "Jasny" ? #f1f5f9 : (selected_theme == "Neonowy" ? #17112b : #111827);
-    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : #f9fafb);
-    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : #aebbd0);
-    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #d7e0ee);
+    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : primary_text);
+    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : secondary_text);
+    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : normal_text);
     property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
-    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
+    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : accent_text);
     in-out property <string> update_status: "Sprawdzanie aktualizacji…";
     in-out property <bool> update_available: false;
     callback check_updates();
@@ -99,7 +99,7 @@ export component MainWindow inherits Window {
                     }
                     Text {
                         text: "Tutaj skonfigurujesz profile i przypiszesz przyciski kontrolera do funkcji.";
-                        color: #aebbd0;
+                        color: secondary_text;
                     }
                     Button {
                         text: "Ustawienia kontrolera";
@@ -114,7 +114,7 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: update_status;
-                        color: #d7e0ee;
+                        color: normal_text;
                         wrap: word-wrap;
                     }
                     HorizontalBox {
@@ -130,7 +130,7 @@ export component MainWindow inherits Window {
                     }
                     Text {
                         text: "BrickPingwin sam sprawdza aktualizacje przy uruchomieniu. Pobieranie i instalacja nastąpią dopiero po kliknięciu przycisku.";
-                        color: #aebbd0;
+                        color: secondary_text;
                         wrap: word-wrap;
                     }
                 }
@@ -140,7 +140,7 @@ export component MainWindow inherits Window {
                 title: "Status";
                 Text {
                     text: "Wybierz system, aby otworzyć jego panel. Komunikacja ze sprzętem będzie dodawana osobno.";
-                    color: #d7e0ee;
+                    color: normal_text;
                 }
             }
 
@@ -162,7 +162,7 @@ export component MainWindow inherits Window {
                 }
                 Text {
                     text: selected_system;
-                    color: #f9fafb;
+                    color: primary_text;
                     font-size: 24px;
                     font-weight: 700;
                     vertical-alignment: center;
@@ -181,7 +181,7 @@ export component MainWindow inherits Window {
                         text: selected_system == "Mould King 6.0"
                             ? "Ten zestaw korzysta z łączności radiowej 2,4 GHz. Musimy ustalić protokół odbiornika — nie zakładamy, że to Bluetooth."
                             : "Panel urządzenia jest gotowy. Obsługę połączenia z tym systemem dodamy po sprawdzeniu jego sposobu komunikacji.";
-                        color: #d7e0ee;
+                        color: normal_text;
                         wrap: word-wrap;
                     }
                 }
@@ -193,11 +193,11 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: "W tym miejscu pojawią się elementy sterowania odpowiednie dla wybranego systemu.";
-                        color: #d7e0ee;
+                        color: normal_text;
                     }
                     Text {
                         text: "Sterowanie fizycznym modelem nie jest jeszcze aktywne.";
-                        color: #fbbf24;
+                        color: accent_text;
                     }
                 }
             }
@@ -269,7 +269,7 @@ export component MainWindow inherits Window {
                 }
                 Text {
                     text: "Ustawienia kontrolera";
-                    color: #f9fafb;
+                    color: primary_text;
                     font-size: 24px;
                     font-weight: 700;
                     vertical-alignment: center;
@@ -282,11 +282,11 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: "Obsługiwane typy docelowe: PS4, Xbox One i Xbox Series X.";
-                        color: #d7e0ee;
+                        color: normal_text;
                     }
                     Text {
                         text: "Wykrywanie kontrolerów zostanie dodane w kolejnym etapie.";
-                        color: #aebbd0;
+                        color: secondary_text;
                     }
                 }
             }
@@ -297,11 +297,11 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: "Docelowo utworzysz własne profile i przypiszesz dowolne przyciski do funkcji.";
-                        color: #d7e0ee;
+                        color: normal_text;
                     }
                     Text {
                         text: "Zapisywanie profili i regulacja czułości nie są jeszcze aktywne.";
-                        color: #fbbf24;
+                        color: accent_text;
                     }
                 }
             }
