@@ -2,6 +2,8 @@
 
 BrickPingwin to projekt aplikacji do sterowania kompatybilnymi modułami LEGO i Mould King. Projekt powstaje od zera jako aplikacja natywna, z myślą o Windows, Linux i Androidzie.
 
+Uwaga aplikacja niejest jeszcze gotowa!
+
 ## Technologie
 
 - **Rust** – logika aplikacji.
