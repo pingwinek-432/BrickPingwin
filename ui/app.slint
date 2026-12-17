@@ -16,8 +16,10 @@ export component MainWindow inherits Window {
     property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #d7e0ee);
     property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
     property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
-    in-out property <string> update_status: "Nie sprawdzono jeszcze aktualizacji.";
+    in-out property <string> update_status: "Sprawdzanie aktualizacji…";
+    in-out property <bool> update_available: false;
     callback check_updates();
+    callback install_update();
 
     VerticalBox {
         padding: 24px;
@@ -115,12 +117,19 @@ export component MainWindow inherits Window {
                         color: #d7e0ee;
                         wrap: word-wrap;
                     }
-                    Button {
-                        text: "Sprawdź aktualizacje";
-                        clicked => { check_updates(); }
+                    HorizontalBox {
+                        spacing: 8px;
+                        Button {
+                            text: "Sprawdź ponownie";
+                            clicked => { check_updates(); }
+                        }
+                        if update_available: Button {
+                            text: "Zainstaluj aktualizację";
+                            clicked => { install_update(); }
+                        }
                     }
                     Text {
-                        text: "Żadna aktualizacja nie zostanie zainstalowana bez Twojej zgody.";
+                        text: "BrickPingwin sam sprawdza aktualizacje przy uruchomieniu. Pobieranie i instalacja nastąpią dopiero po kliknięciu przycisku.";
                         color: #aebbd0;
                         wrap: word-wrap;
                     }
