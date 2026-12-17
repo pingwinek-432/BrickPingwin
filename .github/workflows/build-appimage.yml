@@ -55,9 +55,8 @@ jobs:
             --desktop-file packaging/brickpingwin.desktop \
             --icon-file packaging/brickpingwin.png \
             --output appimage
-          APPIMAGE_FILE="$(find . -maxdepth 1 -type f -name '*.AppImage' ! -name 'linuxdeploy-x86_64.AppImage' -print -quit)"
-          test -n "$APPIMAGE_FILE"
-          mv "$APPIMAGE_FILE" BrickPingwin-x86_64.AppImage
+          test -f BrickPingwin-x86_64.AppImage
+          chmod +x BrickPingwin-x86_64.AppImage
 
       - name: Udostępnij gotowy AppImage
         uses: actions/upload-artifact@v4
