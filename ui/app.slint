@@ -1,0 +1,83 @@
+import { Button, GroupBox, HorizontalBox, VerticalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "BrickPingwin";
+    width: 1000px;
+    height: 700px;
+    background: #111827;
+
+    VerticalBox {
+        padding: 24px;
+        spacing: 18px;
+
+        Text {
+            text: "🐧 BrickPingwin";
+            color: #f9fafb;
+            font-size:  thirty-two-px;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "Centrum sterowania klockami LEGO i kompatybilnymi modułami";
+            color: #aebbd0;
+            font-size: 16px;
+        }
+
+        GroupBox {
+            title: "Wybierz system";
+            VerticalBox {
+                spacing: 10px;
+
+                HorizontalBox {
+                    spacing: 10px;
+                    Button { text: "Control+ Classic"; }
+                    Button { text: "Control+ Lamborghini"; }
+                }
+
+                HorizontalBox {
+                    spacing: 10px;
+                    Button { text: "WeDo 2.0"; }
+                    Button { text: "Powered Up"; }
+                }
+
+                HorizontalBox {
+                    spacing: 10px;
+                    Button { text: "Mould King 4.0"; }
+                    Button { text: "Mould King 6.0"; }
+                }
+            }
+        }
+
+        GroupBox {
+            title: "Kontrolery";
+            VerticalBox {
+                spacing: 8px;
+                Text {
+                    text: "Podłączony pad: jeszcze nie wykryto";
+                    color: #d7e0ee;
+                }
+                Text {
+                    text: "Profile i mapowanie przycisków dodamy w kolejnych etapach.";
+                    color: #aebbd0;
+                }
+                Button {
+                    text: "Ustawienia kontrolera";
+                }
+            }
+        }
+
+        GroupBox {
+            title: "Status";
+            Text {
+                text: "Interfejs startowy gotowy. Obsługa urządzeń nie jest jeszcze zaimplementowana.";
+                color: #d7e0ee;
+            }
+        }
+
+        Text {
+            text: "BrickPingwin 0.1.0 • Rust + Slint";
+            color: #8290a5;
+            horizontal-alignment: right;
+        }
+    }
+}
