@@ -6,7 +6,8 @@ export component MainWindow inherits Window {
     height: 700px;
     background: #111827;
 
-    property <bool> show_mk6_panel: false;
+    property <string> selected_system: "";
+    property <bool> show_controller_panel: false;
 
     VerticalBox {
         padding: 24px;
@@ -19,7 +20,7 @@ export component MainWindow inherits Window {
             font-weight: 700;
         }
 
-        if !show_mk6_panel: VerticalBox {
+        if selected_system == "" && !show_controller_panel: VerticalBox {
             spacing: 18px;
 
             Text {
@@ -35,22 +36,37 @@ export component MainWindow inherits Window {
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button { text: "Control+ Classic"; }
-                        Button { text: "Control+ Lamborghini"; }
+                        Button {
+                            text: "Control+ Classic";
+                            clicked => { selected_system = "LEGO Control+ Classic"; }
+                        }
+                        Button {
+                            text: "Control+ Lamborghini";
+                            clicked => { selected_system = "LEGO Control+ Lamborghini / Sián"; }
+                        }
                     }
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button { text: "WeDo 2.0"; }
-                        Button { text: "Powered Up"; }
+                        Button {
+                            text: "WeDo 2.0";
+                            clicked => { selected_system = "LEGO WeDo 2.0"; }
+                        }
+                        Button {
+                            text: "Powered Up";
+                            clicked => { selected_system = "LEGO Powered Up"; }
+                        }
                     }
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button { text: "Mould King 4.0"; }
+                        Button {
+                            text: "Mould King 4.0";
+                            clicked => { selected_system = "Mould King 4.0"; }
+                        }
                         Button {
                             text: "Mould King 6.0";
-                            clicked => { show_mk6_panel = true; }
+                            clicked => { selected_system = "Mould King 6.0"; }
                         }
                     }
                 }
@@ -61,15 +77,16 @@ export component MainWindow inherits Window {
                 VerticalBox {
                     spacing: 8px;
                     Text {
-                        text: "Podłączony pad: jeszcze nie wykryto";
+                        text: "Podłączony pad: status zostanie pokazany po dodaniu obsługi wykrywania.";
                         color: #d7e0ee;
                     }
                     Text {
-                        text: "Profile i mapowanie przycisków dodamy w kolejnych etapach.";
+                        text: "Tutaj skonfigurujesz profile i przypiszesz przyciski kontrolera do funkcji.";
                         color: #aebbd0;
                     }
                     Button {
                         text: "Ustawienia kontrolera";
+                        clicked => { show_controller_panel = true; }
                     }
                 }
             }
@@ -77,7 +94,7 @@ export component MainWindow inherits Window {
             GroupBox {
                 title: "Status";
                 Text {
-                    text: "Interfejs startowy gotowy. Obsługa urządzeń nie jest jeszcze zaimplementowana.";
+                    text: "Wybierz system, aby otworzyć jego panel. Komunikacja ze sprzętem będzie dodawana osobno.";
                     color: #d7e0ee;
                 }
             }
@@ -89,17 +106,17 @@ export component MainWindow inherits Window {
             }
         }
 
-        if show_mk6_panel: VerticalBox {
+        if selected_system != "": VerticalBox {
             spacing: 16px;
 
             HorizontalBox {
                 spacing: 12px;
                 Button {
                     text: "← Wróć";
-                    clicked => { show_mk6_panel = false; }
+                    clicked => { selected_system = ""; }
                 }
                 Text {
-                    text: "Mould King 6.0";
+                    text: selected_system;
                     color: #f9fafb;
                     font-size: 24px;
                     font-weight: 700;
@@ -112,12 +129,15 @@ export component MainWindow inherits Window {
                 VerticalBox {
                     spacing: 8px;
                     Text {
-                        text: "Status: niepołączono";
+                        text: "Status: jeszcze niepołączono";
                         color: #fbbf24;
                     }
                     Text {
-                        text: "Najpierw musimy ustalić sposób komunikacji z odbiornikiem 6.0. Sam pilot 2,4 GHz nie potwierdza Bluetooth.";
+                        text: selected_system == "Mould King 6.0"
+                            ? "Ten zestaw korzysta z łączności radiowej 2,4 GHz. Musimy ustalić protokół odbiornika — nie zakładamy, że to Bluetooth."
+                            : "Panel urządzenia jest gotowy. Obsługę połączenia z tym systemem dodamy po sprawdzeniu jego sposobu komunikacji.";
                         color: #d7e0ee;
+                        wrap: word-wrap;
                     }
                 }
             }
@@ -127,25 +147,62 @@ export component MainWindow inherits Window {
                 VerticalBox {
                     spacing: 8px;
                     Text {
-                        text: "Kanał 1 — silnik A";
+                        text: "W tym miejscu pojawią się elementy sterowania odpowiednie dla wybranego systemu.";
                         color: #d7e0ee;
                     }
                     Text {
-                        text: "Kanał 2 — silnik B";
+                        text: "Sterowanie fizycznym modelem nie jest jeszcze aktywne.";
+                        color: #fbbf24;
+                    }
+                }
+            }
+        }
+
+        if show_controller_panel: VerticalBox {
+            spacing: 16px;
+
+            HorizontalBox {
+                spacing: 12px;
+                Button {
+                    text: "← Wróć";
+                    clicked => { show_controller_panel = false; }
+                }
+                Text {
+                    text: "Ustawienia kontrolera";
+                    color: #f9fafb;
+                    font-size: 24px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+
+            GroupBox {
+                title: "Kontroler";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: "Obsługiwane typy docelowe: PS4, Xbox One i Xbox Series X.";
                         color: #d7e0ee;
                     }
                     Text {
-                        text: "Sterowanie zostanie włączone po dodaniu obsługi komunikacji z odbiornikiem.";
+                        text: "Wykrywanie kontrolerów zostanie dodane w kolejnym etapie.";
                         color: #aebbd0;
                     }
                 }
             }
 
             GroupBox {
-                title: "Informacja";
-                Text {
-                    text: "To na razie panel interfejsu — przyciski i kanały nie sterują jeszcze fizycznym modelem.";
-                    color: #fbbf24;
+                title: "Profile i mapowanie";
+                VerticalBox {
+                    spacing: 8px;
+                    Text {
+                        text: "Docelowo utworzysz własne profile i przypiszesz dowolne przyciski do funkcji.";
+                        color: #d7e0ee;
+                    }
+                    Text {
+                        text: "Zapisywanie profili i regulacja czułości nie są jeszcze aktywne.";
+                        color: #fbbf24;
+                    }
                 }
             }
         }
