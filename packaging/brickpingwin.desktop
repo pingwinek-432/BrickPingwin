@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BrickPingwin
+Comment=Centrum sterowania klockami LEGO i kompatybilnymi modułami
+Exec=brickpingwin
+Icon=brickpingwin
+Categories=Utility;Development;
+Terminal=false
