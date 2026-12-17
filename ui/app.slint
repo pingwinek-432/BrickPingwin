@@ -4,10 +4,18 @@ export component MainWindow inherits Window {
     title: "BrickPingwin";
     width: 1000px;
     height: 700px;
-    background: #111827;
+    background: app_background;
 
     property <string> selected_system: "";
     property <bool> show_controller_panel: false;
+    property <bool> show_settings: false;
+    in-out property <string> selected_theme: "Ciemny";
+    property <color> app_background: selected_theme == "Jasny" ? #f1f5f9 : (selected_theme == "Neonowy" ? #17112b : #111827);
+    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : #f9fafb);
+    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : #aebbd0);
+    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #d7e0ee);
+    property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
+    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
     in-out property <string> update_status: "Nie sprawdzono jeszcze aktualizacji.";
     callback check_updates();
 
@@ -17,17 +25,22 @@ export component MainWindow inherits Window {
 
         Text {
             text: "🐧 BrickPingwin";
-            color: #f9fafb;
+            color: primary_text;
             font-size: 32px;
             font-weight: 700;
         }
 
-        if selected_system == "" && !show_controller_panel: VerticalBox {
+        if selected_system == "" && !show_controller_panel && !show_settings: VerticalBox {
             spacing: 18px;
+
+            Button {
+                text: "⚙ Ustawienia";
+                clicked => { show_settings = true; }
+            }
 
             Text {
                 text: "Centrum sterowania klockami LEGO i kompatybilnymi modułami";
-                color: #aebbd0;
+                color: secondary_text;
                 font-size: 16px;
             }
 
@@ -80,7 +93,7 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: "Podłączony pad: status zostanie pokazany po dodaniu obsługi wykrywania.";
-                        color: #d7e0ee;
+                        color: normal_text;
                     }
                     Text {
                         text: "Tutaj skonfigurujesz profile i przypiszesz przyciski kontrolera do funkcji.";
@@ -124,7 +137,7 @@ export component MainWindow inherits Window {
 
             Text {
                 text: "BrickPingwin 0.1.0 • Rust + Slint";
-                color: #8290a5;
+                color: muted_text;
                 horizontal-alignment: right;
             }
         }
@@ -153,7 +166,7 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Text {
                         text: "Status: jeszcze niepołączono";
-                        color: #fbbf24;
+                        color: accent_text;
                     }
                     Text {
                         text: selected_system == "Mould King 6.0"
@@ -176,6 +189,61 @@ export component MainWindow inherits Window {
                     Text {
                         text: "Sterowanie fizycznym modelem nie jest jeszcze aktywne.";
                         color: #fbbf24;
+                    }
+                }
+            }
+        }
+
+
+        if show_settings: VerticalBox {
+            spacing: 16px;
+
+            HorizontalBox {
+                spacing: 12px;
+                Button {
+                    text: "← Wróć";
+                    clicked => { show_settings = false; }
+                }
+                Text {
+                    text: "⚙ Ustawienia";
+                    color: primary_text;
+                    font-size: 24px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+
+            GroupBox {
+                title: "Wygląd aplikacji";
+                VerticalBox {
+                    spacing: 10px;
+                    Text {
+                        text: "Wybierz motyw kolorystyczny:";
+                        color: normal_text;
+                    }
+                    HorizontalBox {
+                        spacing: 10px;
+                        Button {
+                            text: "Ciemny";
+                            clicked => { selected_theme = "Ciemny"; }
+                        }
+                        Button {
+                            text: "Jasny";
+                            clicked => { selected_theme = "Jasny"; }
+                        }
+                        Button {
+                            text: "Neonowy";
+                            clicked => { selected_theme = "Neonowy"; }
+                        }
+                    }
+                    Text {
+                        text: "Wybrany motyw: " + selected_theme;
+                        color: secondary_text;
+                    }
+                    Text {
+                        text: "Motyw zmienia się od razu. Zapisywanie wyboru po ponownym uruchomieniu dodamy osobno.";
+                        color: muted_text;
+                        wrap: word-wrap;
                     }
                 }
             }
