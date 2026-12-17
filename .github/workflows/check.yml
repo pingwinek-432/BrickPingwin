@@ -1,0 +1,36 @@
+name: Sprawdzenie projektu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Sprawdź Rust + Slint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj zależności systemowe Slint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libxkbcommon-dev \
+            libwayland-dev \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxi-dev \
+            libxinerama-dev \
+            libgl1-mesa-dev
+
+      - name: Zainstaluj Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Sprawdź kompilację
+        run: cargo check
