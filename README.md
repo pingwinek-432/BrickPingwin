@@ -27,7 +27,7 @@ W repozytorium znajduje się pierwszy szkielet aplikacji:
 - Mould King 4.0
 - Mould King 6.0
 - kontrolery PS4, Xbox One i Xbox Series X
-`    *wszystkie wersje control+
+-    *wszystkie wersje control+
 ## Struktura
 
 ```text
