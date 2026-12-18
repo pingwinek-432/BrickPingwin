@@ -21,14 +21,13 @@ W repozytorium znajduje się pierwszy szkielet aplikacji:
 
 ## Planowane systemy
 
-- LEGO Control+ Classic
-- LEGO Control+ Lamborghini
+- LEGO Control+ (stare oraz nowe modóły*)
 - LEGO WeDo 2.0
 - LEGO Powered Up
 - Mould King 4.0
 - Mould King 6.0
 - kontrolery PS4, Xbox One i Xbox Series X
-
+    # *wszystkie wersje control+
 ## Struktura
 
 ```text
