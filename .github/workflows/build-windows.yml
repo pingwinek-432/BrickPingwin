@@ -31,6 +31,53 @@ jobs:
             throw "Nie znaleziono pliku $exe"
           }
 
+      # Podpis zostanie dodany dopiero po skonfigurowaniu sekretów.
+      - name: Podpisz EXE certyfikatem PingwinBlok (jeśli skonfigurowano)
+        shell: pwsh
+        env:
+          SIGNING_CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:SIGNING_CERT_BASE64) -or
+              [string]::IsNullOrWhiteSpace($env:SIGNING_CERT_PASSWORD)) {
+            Write-Host "Pominięto podpisywanie: brak certyfikatu code-signing."
+            Write-Host "EXE zostanie opublikowany bez podpisu cyfrowego."
+            exit 0
+          }
+
+          $certPath = Join-Path $env:RUNNER_TEMP "pingwinblok-code-signing.pfx"
+          try {
+            [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:SIGNING_CERT_BASE64))
+            $sdkRoot = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+            $signtool = Get-ChildItem $sdkRoot -Filter signtool.exe -Recurse |
+              Where-Object { $_.FullName -match "\\x64\\signtool.exe$" } |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1
+
+            if (-not $signtool) {
+              throw "Nie znaleziono signtool.exe w Windows SDK."
+            }
+
+            $exe = "target/x86_64-pc-windows-msvc/release/brickpingwin.exe"
+            & $signtool.FullName sign /fd SHA256 /td SHA256 /tr "http://timestamp.digicert.com" /f $certPath /p $env:SIGNING_CERT_PASSWORD $exe
+            if ($LASTEXITCODE -ne 0) {
+              throw "Podpisywanie EXE nie powiodło się."
+            }
+
+            $signature = Get-AuthenticodeSignature $exe
+            if ($signature.Status -ne "Valid") {
+              throw "Weryfikacja podpisu nie powiodła się: $($signature.Status)"
+            }
+
+            Write-Host "EXE ma poprawny podpis Authenticode."
+            Write-Host "Podpisany certyfikat: $($signature.SignerCertificate.Subject)"
+          }
+          finally {
+            Remove-Item $certPath -Force -ErrorAction SilentlyContinue
+            Remove-Item Env:SIGNING_CERT_BASE64 -ErrorAction SilentlyContinue
+            Remove-Item Env:SIGNING_CERT_PASSWORD -ErrorAction SilentlyContinue
+          }
+
       - name: Udostępnij przenośny plik EXE
         uses: actions/upload-artifact@v4
         with:
