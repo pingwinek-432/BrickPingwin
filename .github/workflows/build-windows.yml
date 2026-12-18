@@ -1,0 +1,39 @@
+name: Budowanie BrickPingwin EXE dla Windows 11
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Zbuduj przenośny EXE dla Windows x64
+    runs-on: windows-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Zbuduj aplikację
+        run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Sprawdź plik EXE
+        shell: pwsh
+        run: |
+          $exe = "target/x86_64-pc-windows-msvc/release/brickpingwin.exe"
+          if (!(Test-Path $exe)) {
+            throw "Nie znaleziono pliku $exe"
+          }
+
+      - name: Udostępnij przenośny plik EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrickPingwin-Windows-11-x64-Portable
+          path: target/x86_64-pc-windows-msvc/release/brickpingwin.exe
+          if-no-files-found: error
+          retention-days: 30
