@@ -1,3 +1,4 @@
+# Budowanie przenośnej wersji Windows — osobno od AppImage.
 name: Budowanie BrickPingwin EXE dla Windows 11
 
 on:
