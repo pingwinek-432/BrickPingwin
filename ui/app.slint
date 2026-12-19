@@ -1,4 +1,33 @@
-import { Button, GroupBox, HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
+import { GroupBox, HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
+
+component AccentButton inherits Rectangle {
+    in property <string> text;
+    in property <color> button_color: #ff6b3d;
+    callback clicked();
+
+    width: label.preferred-width + 32px;
+    height: 42px;
+    border-radius: 10px;
+    background: area.pressed ? #d94f29 : button_color;
+
+    Text {
+        id: label;
+        text: root.text;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        x: 12px;
+        width: parent.width - 24px;
+        height: parent.height;
+    }
+
+    TouchArea {
+        id: area;
+        clicked => { root.clicked(); }
+    }
+}
 
 export component MainWindow inherits Window {
     title: "BrickPingwin";
@@ -55,7 +84,8 @@ export component MainWindow inherits Window {
                     height: 1px;
                     background: card_border;
                 }
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "⌂  Pulpit";
                     clicked => {
                         selected_system = "";
@@ -63,7 +93,8 @@ export component MainWindow inherits Window {
                         show_controller_panel = false;
                     }
                 }
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "🎮  Kontrolery";
                     clicked => {
                         selected_system = "";
@@ -71,7 +102,8 @@ export component MainWindow inherits Window {
                         show_controller_panel = true;
                     }
                 }
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "⚙  Ustawienia";
                     clicked => {
                         selected_system = "";
@@ -124,7 +156,8 @@ export component MainWindow inherits Window {
         if selected_system == "" && !show_controller_panel && !show_settings: VerticalBox {
             spacing: 18px;
 
-            Button {
+            AccentButton {
+                button_color: accent_text;
                 text: "⚙ Ustawienia";
                 clicked => { show_settings = true; }
             }
@@ -142,11 +175,13 @@ export component MainWindow inherits Window {
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Control+ Classic";
                             clicked => { selected_system = "LEGO Control+ Classic"; }
                         }
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Control+ Lamborghini";
                             clicked => { selected_system = "LEGO Control+ Lamborghini / Sián"; }
                         }
@@ -154,11 +189,13 @@ export component MainWindow inherits Window {
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "WeDo 2.0";
                             clicked => { selected_system = "LEGO WeDo 2.0"; }
                         }
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Powered Up";
                             clicked => { selected_system = "LEGO Powered Up"; }
                         }
@@ -166,11 +203,13 @@ export component MainWindow inherits Window {
 
                     HorizontalBox {
                         spacing: 10px;
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Mould King 4.0";
                             clicked => { selected_system = "Mould King 4.0"; }
                         }
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Mould King 6.0";
                             clicked => { selected_system = "Mould King 6.0"; }
                         }
@@ -190,7 +229,8 @@ export component MainWindow inherits Window {
                         text: "Tutaj skonfigurujesz profile i przypiszesz przyciski kontrolera do funkcji.";
                         color: secondary_text;
                     }
-                    Button {
+                    AccentButton {
+                        button_color: accent_text;
                         text: "Ustawienia kontrolera";
                         clicked => { show_controller_panel = true; }
                     }
@@ -208,11 +248,13 @@ export component MainWindow inherits Window {
                     }
                     HorizontalBox {
                         spacing: 8px;
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Sprawdź ponownie";
                             clicked => { check_updates(); }
                         }
-                        if update_available: Button {
+                        if update_available: AccentButton {
+                            button_color: accent_text;
                             text: "Zainstaluj aktualizację";
                             clicked => { install_update(); }
                         }
@@ -245,7 +287,8 @@ export component MainWindow inherits Window {
 
             HorizontalBox {
                 spacing: 12px;
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "← Wróć";
                     clicked => { selected_system = ""; }
                 }
@@ -298,7 +341,8 @@ export component MainWindow inherits Window {
 
             HorizontalBox {
                 spacing: 12px;
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "← Wróć";
                     clicked => { show_settings = false; }
                 }
@@ -321,15 +365,18 @@ export component MainWindow inherits Window {
                     }
                     HorizontalBox {
                         spacing: 10px;
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Ciemny";
                             clicked => { selected_theme = "Ciemny"; }
                         }
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Jasny";
                             clicked => { selected_theme = "Jasny"; }
                         }
-                        Button {
+                        AccentButton {
+                            button_color: accent_text;
                             text: "Neonowy";
                             clicked => { selected_theme = "Neonowy"; }
                         }
@@ -352,7 +399,8 @@ export component MainWindow inherits Window {
 
             HorizontalBox {
                 spacing: 12px;
-                Button {
+                AccentButton {
+                    button_color: accent_text;
                     text: "← Wróć";
                     clicked => { show_controller_panel = false; }
                 }
