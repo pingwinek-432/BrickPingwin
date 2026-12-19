@@ -10,8 +10,7 @@ component AccentButton inherits Rectangle {
     border-radius: 10px;
     background: area.pressed ? #d94f29 : button_color;
 
-    Text {
-        id: label;
+    label := Text {
         text: root.text;
         color: #ffffff;
         font-size: 14px;
@@ -23,8 +22,7 @@ component AccentButton inherits Rectangle {
         height: parent.height;
     }
 
-    TouchArea {
-        id: area;
+    area := TouchArea {
         clicked => { root.clicked(); }
     }
 }
