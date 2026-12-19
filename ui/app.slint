@@ -2,8 +2,8 @@ import { Button, GroupBox, HorizontalBox, VerticalBox } from "std-widgets.slint"
 
 export component MainWindow inherits Window {
     title: "BrickPingwin";
-    width: 1000px;
-    height: 700px;
+    width: 1120px;
+    height: 760px;
     background: app_background;
 
     property <string> selected_system: "";
@@ -16,14 +16,102 @@ export component MainWindow inherits Window {
     property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #aebbd0);
     property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
     property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
+    property <color> sidebar_background: selected_theme == "Jasny" ? #e2e8f0 : (selected_theme == "Neonowy" ? #211638 : #172235);
+    property <color> panel_background: selected_theme == "Jasny" ? #ffffff : (selected_theme == "Neonowy" ? #1d1530 : #182438);
+    property <color> card_border: selected_theme == "Jasny" ? #cbd5e1 : (selected_theme == "Neonowy" ? #563b78 : #2b3b52);
     in-out property <string> update_status: "Sprawdzanie aktualizacji…";
     in-out property <bool> update_available: false;
     callback check_updates();
     callback install_update();
 
-    VerticalBox {
-        padding: 24px;
-        spacing: 18px;
+    HorizontalBox {
+        padding: 18px;
+        spacing: 16px;
+
+        Rectangle {
+            width: 224px;
+            background: sidebar_background;
+            border-radius: 18px;
+            border-width: 1px;
+            border-color: card_border;
+
+            VerticalBox {
+                padding: 18px;
+                spacing: 14px;
+
+                Text {
+                    text: "🐧 BrickPingwin";
+                    color: primary_text;
+                    font-size: 25px;
+                    font-weight: 800;
+                }
+                Text {
+                    text: "CENTRUM STEROWANIA";
+                    color: muted_text;
+                    font-size: 10px;
+                    font-weight: 700;
+                }
+                Rectangle {
+                    height: 1px;
+                    background: card_border;
+                }
+                Button {
+                    text: "⌂  Pulpit";
+                    clicked => {
+                        selected_system = "";
+                        show_settings = false;
+                        show_controller_panel = false;
+                    }
+                }
+                Button {
+                    text: "🎮  Kontrolery";
+                    clicked => {
+                        selected_system = "";
+                        show_settings = false;
+                        show_controller_panel = true;
+                    }
+                }
+                Button {
+                    text: "⚙  Ustawienia";
+                    clicked => {
+                        selected_system = "";
+                        show_controller_panel = false;
+                        show_settings = true;
+                    }
+                }
+                Rectangle {
+                    height: 1px;
+                    background: card_border;
+                }
+                Text {
+                    text: "WERSJA";
+                    color: muted_text;
+                    font-size: 10px;
+                    font-weight: 700;
+                }
+                Text {
+                    text: "BrickPingwin 0.1.1";
+                    color: secondary_text;
+                    font-size: 13px;
+                    font-weight: 600;
+                }
+                Text {
+                    text: "Rust • Slint";
+                    color: muted_text;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        Rectangle {
+            background: panel_background;
+            border-radius: 18px;
+            border-width: 1px;
+            border-color: card_border;
+
+            VerticalBox {
+                padding: 24px;
+                spacing: 18px;
 
         Text {
             text: "🐧 BrickPingwin";
@@ -304,6 +392,8 @@ export component MainWindow inherits Window {
                         color: accent_text;
                     }
                 }
+            }
+        }
             }
         }
     }
