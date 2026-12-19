@@ -1,4 +1,4 @@
-import { Button, GroupBox, HorizontalBox, VerticalBox } from "std-widgets.slint";
+import { Button, GroupBox, HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
     title: "BrickPingwin";
@@ -10,15 +10,15 @@ export component MainWindow inherits Window {
     property <bool> show_controller_panel: false;
     property <bool> show_settings: false;
     in-out property <string> selected_theme: "Ciemny";
-    property <color> app_background: selected_theme == "Jasny" ? #f1f5f9 : (selected_theme == "Neonowy" ? #17112b : #111827);
-    property <color> primary_text: selected_theme == "Jasny" ? #172033 : (selected_theme == "Neonowy" ? #f5eaff : #f9fafb);
-    property <color> secondary_text: selected_theme == "Jasny" ? #475569 : (selected_theme == "Neonowy" ? #c4b5fd : #d7e0ee);
-    property <color> normal_text: selected_theme == "Jasny" ? #334155 : (selected_theme == "Neonowy" ? #e9d5ff : #aebbd0);
-    property <color> muted_text: selected_theme == "Jasny" ? #64748b : (selected_theme == "Neonowy" ? #a78bfa : #8290a5);
-    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #7c3aed : #fbbf24);
-    property <color> sidebar_background: selected_theme == "Jasny" ? #e2e8f0 : (selected_theme == "Neonowy" ? #211638 : #172235);
-    property <color> panel_background: selected_theme == "Jasny" ? #ffffff : (selected_theme == "Neonowy" ? #1d1530 : #182438);
-    property <color> card_border: selected_theme == "Jasny" ? #cbd5e1 : (selected_theme == "Neonowy" ? #563b78 : #2b3b52);
+    property <color> app_background: selected_theme == "Jasny" ? #f3f7f4 : (selected_theme == "Neonowy" ? #17112b : #101b17);
+    property <color> primary_text: selected_theme == "Jasny" ? #17251d : (selected_theme == "Neonowy" ? #f5eaff : #f2f8f3);
+    property <color> secondary_text: selected_theme == "Jasny" ? #496354 : (selected_theme == "Neonowy" ? #c4b5fd : #c0d0c4);
+    property <color> normal_text: selected_theme == "Jasny" ? #30483a : (selected_theme == "Neonowy" ? #e9d5ff : #a8bcae);
+    property <color> muted_text: selected_theme == "Jasny" ? #688071 : (selected_theme == "Neonowy" ? #a78bfa : #789080);
+    property <color> accent_text: selected_theme == "Neonowy" ? #e879f9 : (selected_theme == "Jasny" ? #159447 : #1bd96a);
+    property <color> sidebar_background: selected_theme == "Jasny" ? #e4eee7 : (selected_theme == "Neonowy" ? #211638 : #14231b);
+    property <color> panel_background: selected_theme == "Jasny" ? #ffffff : (selected_theme == "Neonowy" ? #1d1530 : #17251d);
+    property <color> card_border: selected_theme == "Jasny" ? #c8d9cd : (selected_theme == "Neonowy" ? #563b78 : #294435);
     in-out property <string> update_status: "Sprawdzanie aktualizacji…";
     in-out property <bool> update_available: false;
     callback check_updates();
@@ -109,9 +109,10 @@ export component MainWindow inherits Window {
             border-width: 1px;
             border-color: card_border;
 
-            VerticalBox {
-                padding: 24px;
-                spacing: 18px;
+            ScrollView {
+                VerticalBox {
+                    padding: 24px;
+                    spacing: 18px;
 
         Text {
             text: "🐧 BrickPingwin";
@@ -394,6 +395,7 @@ export component MainWindow inherits Window {
                 }
             }
         }
+            }
             }
         }
     }
